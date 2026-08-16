@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — Finance Tracker</title>
+  <meta name="theme-color" content="#0E1116" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+
+    <aside class="auth-side">
+      <a href="/" class="brand"><img src="/assets/Fin-tracker.webp" alt="" /><span>Fin<i>Tracker</i></span></a>
+      <div>
+        <h2>Know where your<br /><em>money</em> actually goes.</h2>
+        <p>Log income and spending, set budgets per category, and watch the trend instead of guessing.</p>
+        <ul class="auth-points">
+          <li>Every transaction categorised</li>
+          <li>Budgets that show what is left</li>
+          <li>Six months of trend at a glance</li>
+        </ul>
+      </div>
+      <p style="font-size:.78rem;color:var(--faint)">Built at Power Learn Project</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="sub">Sign in to pick up where you left off.</p>
+
+        <div class="alert" id="auth-alert" role="alert"></div>
+
+        <form id="auth-form" data-mode="login" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <span class="err">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required />
+            <span class="err">Enter your password.</span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="auth-submit" style="width:100%">Sign in</button>
+        </form>
+
+        <p class="auth-foot">New here? <a href="/signup">Create an account</a></p>
+      </div>
+    </main>
+
+  </div>
+  <script src="/auth.js"></script>
+</body>
+</html>

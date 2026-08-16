@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Finance Tracker</title>
+  <meta name="theme-color" content="#0E1116" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a href="/" class="brand">
+        <img src="/assets/Fin-tracker.webp" alt="" />
+        <span>Fin<i>Tracker</i></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/" aria-current="page">Dashboard</a></li>
+        <li><a href="#transactions">Transactions</a></li>
+        <li><a href="#budgets">Budgets</a></li>
+        <li><a href="#" id="logout">Sign out</a></li>
+      </ul>
+      <div class="who">
+        <span class="avatar" id="avatar">··</span>
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 id="greeting">Welcome back</h1>
+        <p>Here is where your money stands today.</p>
+      </div>
+      <button class="btn btn-primary" id="add-btn">+ Add transaction</button>
+    </div>
+
+    <!-- Stat tiles -->
+    <section class="grid grid-stats">
+      <div class="card stat is-balance">
+        <div class="stat-label">Balance</div>
+        <div class="stat-value num" id="stat-balance">—</div>
+        <div class="stat-foot" id="balance-foot">across all time</div>
+      </div>
+      <div class="card stat is-income">
+        <div class="stat-label">Income</div>
+        <div class="stat-value num" id="stat-income">—</div>
+        <div class="stat-foot">total received</div>
+      </div>
+      <div class="card stat is-expense">
+        <div class="stat-label">Spending</div>
+        <div class="stat-value num" id="stat-expense">—</div>
+        <div class="stat-foot">total spent</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-label">Savings rate</div>
+        <div class="stat-value num" id="stat-rate">—</div>
+        <div class="stat-foot" id="stat-rate-foot">of income kept</div>
+      </div>
+    </section>
+
+    <!-- Trend + breakdown -->
+    <section class="grid grid-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>Income vs spending</h2>
+          <span class="sub">last 6 months</span>
+        </div>
+        <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Where it goes</h2>
+          <span class="sub">by category</span>
+        </div>
+        <div class="chart-wrap donut"><canvas id="donutChart"></canvas></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+
+    <!-- Transactions + budgets -->
+    <section class="grid grid-lower">
+      <div class="card" id="transactions">
+        <div class="card-head">
+          <h2>Recent transactions</h2>
+          <button class="btn btn-ghost btn-sm" id="add-btn-2">+ Add</button>
+        </div>
+        <div class="tx-list" id="tx-list">
+          <div class="skeleton">Loading…</div>
+        </div>
+      </div>
+
+      <div class="card" id="budgets">
+        <div class="card-head">
+          <h2>Budgets</h2>
+          <span class="sub">this month</span>
+        </div>
+        <div id="budget-list">
+          <div class="skeleton">Loading…</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add transaction -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Add transaction</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="alert" id="tx-alert" role="alert"></div>
+
+      <form id="tx-form" novalidate>
+        <div class="seg">
+          <input type="radio" name="type" id="type-expense" value="expense" checked />
+          <label for="type-expense" class="exp">Expense</label>
+          <input type="radio" name="type" id="type-income" value="income" />
+          <label for="type-income" class="inc">Income</label>
+        </div>
+
+        <div class="field">
+          <label for="tx-amount">Amount (₦)</label>
+          <input type="number" id="tx-amount" min="1" step="any" placeholder="0" required />
+          <span class="err">Enter an amount greater than zero.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="tx-category">Category</label>
+            <select id="tx-category"></select>
+          </div>
+          <div class="field">
+            <label for="tx-date">Date</label>
+            <input type="date" id="tx-date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tx-note">Note <span style="font-weight:400;color:var(--faint)">(optional)</span></label>
+          <input type="text" id="tx-note" maxlength="120" placeholder="What was it for?" />
+        </div>
+
+        <button type="submit" class="btn btn-green" id="tx-submit" style="width:100%">Add transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chart.js must load before main.js, which draws with it. The original
+       loaded them the other way round, so the chart never rendered. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>

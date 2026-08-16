@@ -1,0 +1,11 @@
+{
+  "name": "finance-tracker",
+  "private": true,
+  "type": "module",
+  "description": "Personal finance tracker - Vercel serverless API on TiDB (MySQL-compatible)",
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.11.4"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create an account — Finance Tracker</title>
+  <meta name="theme-color" content="#0E1116" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+
+    <aside class="auth-side">
+      <a href="/" class="brand"><img src="/assets/Fin-tracker.webp" alt="" /><span>Fin<i>Tracker</i></span></a>
+      <div>
+        <h2>Take control of<br />your <em>finances</em>.</h2>
+        <p>Free to use. Your data stays yours, and you can export or delete it whenever you like.</p>
+        <ul class="auth-points">
+          <li>Track income and expenses in seconds</li>
+          <li>Set a monthly budget per category</li>
+          <li>See spending patterns as they form</li>
+        </ul>
+      </div>
+      <p style="font-size:.78rem;color:var(--faint)">Built at Power Learn Project</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="sub">It takes less than a minute.</p>
+
+        <div class="alert" id="auth-alert" role="alert"></div>
+
+        <form id="auth-form" data-mode="signup" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <label for="first_name">First name</label>
+              <input type="text" id="first_name" autocomplete="given-name" required />
+              <span class="err">First name is required.</span>
+            </div>
+            <div class="field">
+              <label for="last_name">Last name</label>
+              <input type="text" id="last_name" autocomplete="family-name" required />
+              <span class="err">Last name is required.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" required />
+            <span class="err">Enter a valid email address.</span>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" autocomplete="new-password" required />
+              <span class="err">Use at least 8 characters.</span>
+            </div>
+            <div class="field">
+              <label for="confirm">Confirm</label>
+              <input type="password" id="confirm" autocomplete="new-password" required />
+              <span class="err">Passwords do not match.</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green" id="auth-submit" style="width:100%">Create account</button>
+        </form>
+
+        <p class="auth-foot">Already registered? <a href="/login">Sign in</a></p>
+      </div>
+    </main>
+
+  </div>
+  <script src="/auth.js"></script>
+</body>
+</html>
